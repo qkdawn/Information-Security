@@ -16,11 +16,18 @@ Assignment1/.venv/Scripts/python.exe -B -W error -m unittest discover -s Assignm
 
 Linux / macOS 使用 `Assignment1/.venv/bin/python` 替换上述虚拟环境解释器路径。
 
-测试共 93 项。其中一项源码完整性检查需要本地另存的 Lab 1 原始服务器压缩包；从本仓库克隆后，该项会自动跳过，其余 92 项可正常运行。归档路径与期望文件数可通过 `ASSIGNMENT1_LAB_ARCHIVE` / `ASSIGNMENT1_LAB_FILE_COUNT` 覆盖。
+测试共 93 项。其中一项源码完整性检查需要本地另存的 Lab 1 原始服务器压缩包；缺少归档时，该项会自动跳过。其余测试还依赖本机网络和 IPv6 回环权限，当前 Windows 复验结果见下方。归档路径与期望文件数可通过 `ASSIGNMENT1_LAB_ARCHIVE` / `ASSIGNMENT1_LAB_FILE_COUNT` 覆盖。
 
-认证和实验后门用于课程作业；`passwords.txt` 中是随作业提供的测试账号。**该实现无 nonce、无 TLS、无速率限制，摘要可重放，禁止用于任何真实部署。** 报告仍为草稿，最终一页 PDF 和提交压缩包尚未生成。
+认证和实验后门用于课程作业；`passwords.txt` 中是随作业提供的测试账号。**该实现无 nonce、无 TLS、无速率限制，摘要可重放，禁止用于任何真实部署。** 报告草稿仍保留，一页 PDF 已生成，提交压缩包尚未整理。
 
 服务器底座及其中第三方代码的许可见 `Assignment1/py-http-server/LICENSE`、`Assignment1/py-http-server/py_http_server/common/requests.LICENSE` 和 `requests.NOTICE`。
+
+## 当前状态（2026-11-22）
+
+- `Assignment1/report/report_draft.md`、`report_group4.html` 和 `report.pdf` 已按当前源码同步，`tools/check_report_sync.py --json` 检查通过。PDF 为一页 A4。
+- `Assignment1/submission/` 已整理好五个提交文件，`Assignment1/Group4.zip` 已生成并通过根目录条目检查。
+- 本机 Windows 复验共收集 93 项测试，其中 91 项通过，两个 IPv6 测试因 `WinError 10013` 被明确跳过。跳过发生在客户端连接 `::1` 时，属于当前环境的 IPv6 回环权限限制；其余测试未出现失败或错误。
+- WSL Ubuntu 使用 Python 3.12.3 重跑完整套件，93 项全部通过，两个 IPv6 测试均通过。
 
 ## 工程化检查
 

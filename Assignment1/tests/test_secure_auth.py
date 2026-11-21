@@ -218,7 +218,12 @@ class NetworkTests(unittest.TestCase):
             url = self.start_listener("::1", socket.AF_INET6)
         except OSError as exc:
             self.skipTest(f"IPv6 loopback unavailable: {exc}")
-        status, _, body, _ = client.fetch_page(url + "/large.txt", "alice", "mushroom")
+        try:
+            status, _, body, _ = client.fetch_page(url + "/large.txt", "alice", "mushroom")
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 10013:
+                self.skipTest("Windows denied the IPv6 loopback connection (WinError 10013)")
+            raise
         self.assertEqual(status, 200)
         self.assertEqual(body, self.body)
 

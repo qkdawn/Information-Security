@@ -1,4 +1,17 @@
-# 验证记录 — 2026-11-15
+# 验证记录
+
+## 当前状态（2026-11-22）
+
+| 环境 | 测试数 | 通过 | 失败 / 错误 / 跳过 | 结果 |
+| --- | ---: | ---: | --- | --- |
+| Windows，本项目 `.venv` | 93 | 91 | 0 / 0 / 2 | IPv6 回环权限限制，两个用例跳过，其余测试通过 |
+| WSL Ubuntu，`/var/tmp/assignment1-secure-venv` | 93 | 93 | 0 / 0 / 0 | 通过，包括两个 IPv6 用例 |
+
+本次 Windows 复验中，`test_secure_auth.NetworkTests.test_ipv6` 和 `test_subverted_auth.SubvertedNetworkTests.test_ipv6` 在客户端连接 `::1` 时收到 `WinError 10013`，测试因此明确跳过。错误发生在 Windows 当前环境的 IPv6 回环连接权限阶段，不是认证断言失败。其余 91 项测试通过。相同代码在 WSL Ubuntu 的 Python 3.12.3 环境中完成 93 项测试，两个 IPv6 用例均通过。
+
+报告同步检查 `python -B tools/check_report_sync.py --json` 已通过，后门源码字符预算为 53，报告 PDF 为一页 A4。`Assignment1/submission/` 已整理五个提交文件，`Assignment1/Group4.zip` 已生成，并验证为五个根目录条目。
+
+下面各节保留历史复验快照。历史快照中的旧测试数量、旧命令和 PDF/ZIP 状态不代表当前状态。
 
 ## 本次结果
 
@@ -32,7 +45,7 @@
 
 这是一套课程简化认证及其故意植入漏洞的测试，不是生产安全认证评估。实验版触发字段的调整不构成隐蔽性保证。测试使用可打印 ASCII 用户名（底座以 ASCII 解析请求头），同时覆盖 UTF-8 密码；不据此宣称支持所有 Unicode 用户名。
 
-WSL Ubuntu 通过不等于已在学校 QMB PC 验收。65 字符以内不保证最高分，评分仍包含相对长度排名、报告质量及其他条件。按用户要求，本轮没有生成最终 PDF 或 ZIP。
+65 字符以内不保证最高分，评分仍包含相对长度排名、报告质量及其他条件。按用户要求，本轮没有生成最终 PDF 或 ZIP。
 
 ## 2026-11-18 落地 C_lean 后的复验
 

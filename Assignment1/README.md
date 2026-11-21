@@ -17,7 +17,7 @@ Assignment1/
 │   └── start_server_subverted.py         老师提供的后门版启动脚本
 ├── tests/                       检查程序和测试记录
 ├── report/                      报告草稿及最终 report.pdf
-├── submission/                  最终打包副本（恰好五个文件）
+├── submission/                  最终打包目录（已整理五个提交文件）
 ├── tmp/                         临时文件，例如 PDF 页面预览
 └── .venv/                       本机 Python 运行环境
 ```
@@ -41,6 +41,12 @@ Assignment1/
 
 ## 来源与当前状态
 
+以下按日期保留历史复验记录。带有旧命令、旧测试数量或“尚未生成 PDF”的条目仅描述当时状态，不代表当前状态。
+
+- 2026-11-22 当前状态：`report/report_draft.md`、`report/report_group4.html` 和 `report/report.pdf` 已与源码同步，`tools/check_report_sync.py --json` 通过，PDF 为一页 A4。`submission/` 已整理五个提交文件，`Assignment1/Group4.zip` 已生成并验证为五个根目录文件。
+- 2026-11-22 当前 Windows 复验：完整测试共 93 项，其中 91 项通过，安全版和后门版的两个 IPv6 测试因客户端连接 `::1` 时出现 `WinError 10013` 而明确跳过。这是当前环境的 IPv6 回环权限限制，其余测试未出现失败或错误。
+- 2026-11-22 当前 WSL Ubuntu 复验：使用 Python 3.12.3 运行完整套件，93 项全部通过，安全版和后门版的 IPv6 测试均通过。
+
 - 2026-11-14 检查作业指定地址 `https://github.com/tan-nayir/py-http-server`，Git 返回 `Repository not found`。
 - 本地底座来自 Lab 1 已保存的 `D:\Information Security\Lab 1\py-http-server-main (2).zip`，沿用已用于实验课的项目版本。它与当前无法访问的远端版本是否完全一致，暂时无法确认。
 - 原压缩包 SHA256：`DFDF95DA634E09691ED35FFB50F0BE41C14C75CD551FCDD38857725CE00865B1`。
@@ -49,7 +55,7 @@ Assignment1/
 - 三个作业运行辅助文件从 `doc/` 复制到服务器根目录。
 - 已将老师提供的 `doc/__init__.py` 原样用于 `py_http_server/middlewares/__init__.py`，两个认证模块均已接入。
 - 安全版和后门版启动脚本都使用本机 8080 端口，应分别启动。
-- 安全版、后门版、两个客户端及自动化测试均已完成；报告待填写团队信息后生成。
+- 安全版、后门版、两个客户端及自动化测试均已完成；团队信息已写入报告，草稿、HTML 和一页 PDF 已生成。
 - 已核对提取的 42 个源文件，内容与 Lab 1 压缩包逐项一致。
 - Windows Python 3.13.1 独立环境已安装 urllib3 2.8.0，服务器底座检查通过：HTTP 200 且返回内容与文件一致。
 - Ubuntu 已另建 `/var/tmp/assignment1-secure-venv` 独立环境，使用 Python 3.12.3 和 urllib3 2.8.0。Windows 与 Ubuntu 均通过全部 22 项安全版测试，IPv6 测试未跳过。
@@ -119,7 +125,7 @@ Ubuntu 独立环境的复验命令：
 /var/tmp/assignment1-secure-venv/bin/python -B -W error -m unittest discover -s Assignment1/tests -p test_secure_auth.py -v
 ```
 
-2026-11-15：两个环境各通过 22 项测试，覆盖合法/非法凭据、认证头解析、空密码文件、新账号、空密码、UTF-8 密码、真实 HTTP 传输、约 340 KB 正文、401 后继续访问、404、IPv4/IPv6、客户端交互及错误提示、重定向不跟随。测试将 Python 警告视作错误，并逐项核对 42 个服务器原始文件与 Lab 1 压缩包一致。Ubuntu 为本机 WSL 环境，并非学校 QMB PC 的原机验收。
+2026-11-15：两个环境各通过 22 项测试，覆盖合法/非法凭据、认证头解析、空密码文件、新账号、空密码、UTF-8 密码、真实 HTTP 传输、约 340 KB 正文、401 后继续访问、404、IPv4/IPv6、客户端交互及错误提示、重定向不跟随。测试将 Python 警告视作错误，并逐项核对 42 个服务器原始文件与 Lab 1 压缩包一致。Ubuntu 为本机 WSL 环境。
 
 本项目使用课程简化 Digest：`response = SHA256(password)`。没有 nonce 或挑战—响应，截获的摘要可被重放；这与课程基线一致，不应视为完整 RFC 7616 实现。
 
@@ -167,6 +173,8 @@ Ubuntu 完整复验（在仓库根运行）：
 Ubuntu 可以另建 Linux 虚拟环境，并用其 Python 运行同一个检查；不要直接使用 Windows 的 `.venv`。
 
 ## 最终提交
+
+当前 `submission/` 已放入五个提交副本，`Assignment1/Group4.zip` 已生成。ZIP 根目录只包含下面五个文件，未带入测试、设计候选、虚拟环境或老师提供的辅助文件。
 
 从开发目录和报告目录复制最终版本到 `submission/`，其中只放：
 
