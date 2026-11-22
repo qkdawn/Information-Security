@@ -18,7 +18,7 @@ Linux / macOS 使用 `Assignment1/.venv/bin/python` 替换上述虚拟环境解�
 
 测试共 93 项。其中一项源码完整性检查需要本地另存的 Lab 1 原始服务器压缩包；缺少归档时，该项会自动跳过。其余测试还依赖本机网络和 IPv6 回环权限，当前 Windows 复验结果见下方。归档路径与期望文件数可通过 `ASSIGNMENT1_LAB_ARCHIVE` / `ASSIGNMENT1_LAB_FILE_COUNT` 覆盖。
 
-认证和实验后门用于课程作业；`passwords.txt` 中是随作业提供的测试账号。**该实现无 nonce、无 TLS、无速率限制，摘要可重放，禁止用于任何真实部署。** 报告草稿仍保留，一页 PDF 已生成，提交压缩包尚未整理。
+认证和实验后门用于课程作业；`passwords.txt` 中是随作业提供的测试账号。**该实现无 nonce、无 TLS、无速率限制，摘要可重放，禁止用于任何真实部署。** 报告草稿仍保留，一页 PDF 与提交压缩包（`Assignment1/Group4.zip`）均已生成。
 
 服务器底座及其中第三方代码的许可见 `Assignment1/py-http-server/LICENSE`、`Assignment1/py-http-server/py_http_server/common/requests.LICENSE` 和 `requests.NOTICE`。
 

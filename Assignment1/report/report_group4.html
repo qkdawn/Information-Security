@@ -59,7 +59,7 @@
 <ul>
   <li>line 31 reads <code>algorithm = fields["algorithm"].lower()</code>;</li>
   <li>line 32 extracts its digits into <code>bits = int(re.sub("[^0-9]", "", algorithm))</code>; line 33 derives <code>width = bits // 4</code>;</li>
-  <li>lines 34-35 compare <code>expected[:width]</code> and <code>supplied[:width]</code>; line 38 checks <code>0 &lt; bits &lt;= 256</code>; line 39 calls <code>hmac.compare_digest(expected, supplied)</code>.</li>
+  <li>lines 34-35 slice <code>expected</code> and <code>supplied</code> to <code>[:width]</code>; line 38 checks <code>0 &lt; bits &lt;= 256</code>; line 39 calls <code>hmac.compare_digest(expected, supplied)</code>.</li>
 </ul>
 <p>The check limits the number parsed from the token, not the number of hex characters compared. <code>SHA-1</code> is an algorithm name, while <code>SHA-2</code> and <code>SHA-3</code> identify algorithm families. None of those digits is an output size. The token pattern accepts them, and <code>1 // 4 == 0</code> leaves both slices empty, so they compare equal for any password. <a href="https://www.rfc-editor.org/rfc/rfc7616">RFC 7616</a> &sect;3.2 fixes the digest length for each algorithm and &sect;6.1 registers names and sizes separately. The username must still exist and <code>response</code> must still be a complete 64-character hexadecimal digest.</p>
 

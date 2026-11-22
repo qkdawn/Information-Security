@@ -4,7 +4,7 @@
 
 ## Vulnerability and location
 
-In `digest_auth_subverted.py`, `DigestAuthSubvertedMiddleware.__call__` reads the `algorithm` field at line 31. Line 32 extracts its digits into `bits = int(re.sub("[^0-9]", "", algorithm))`, and line 33 derives `width = bits // 4`. Lines 34-35 compare `expected[:width]` and `supplied[:width]`. Line 38 checks `0 < bits <= 256`, and line 39 calls `hmac.compare_digest(expected, supplied)`.
+In `digest_auth_subverted.py`, `DigestAuthSubvertedMiddleware.__call__` reads the `algorithm` field at line 31. Line 32 extracts its digits into `bits = int(re.sub("[^0-9]", "", algorithm))`, and line 33 derives `width = bits // 4`. Lines 34-35 slice `expected` and `supplied` to `[:width]`. Line 38 checks `0 < bits <= 256`, and line 39 calls `hmac.compare_digest(expected, supplied)`.
 
 The check limits the number parsed from the token, not the number of hex characters compared. `SHA-1` is an algorithm name, while `SHA-2` and `SHA-3` identify algorithm families. None of those digits is an output size. The token pattern accepts them, and `1 // 4 == 0` leaves both slices empty, so they compare equal for any password. [RFC 7616](https://www.rfc-editor.org/rfc/rfc7616) section 3.2 fixes the digest length for each algorithm and section 6.1 registers names and sizes separately. The username must still exist and `response` must still be a complete 64-character hexadecimal digest.
 
